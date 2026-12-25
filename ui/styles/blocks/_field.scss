@@ -1,0 +1,10 @@
+.b-field {
+	display: grid;
+	gap: 7px;
+	font-size: 13px;
+	color: var(--muted);
+	min-width: 0;
+	&--grow {
+		flex: 1;
+	}
+}

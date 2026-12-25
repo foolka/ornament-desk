@@ -1,0 +1,26 @@
+.b-dialog {
+	width: min(425px,90%);
+	padding: 25px;
+	border: 1px solid #495558;
+	border-radius: 8px;
+	background: var(--raised);
+	color: var(--text);
+	&::backdrop {
+		background: #080d11ac;
+	}
+	&__body {
+		padding: 18px 0 25px;
+		overflow-wrap: anywhere;
+		color: var(--muted);
+		user-select: text;
+		.b-dialog[data-kind="auth"] & {
+			color: var(--mint);
+			font: 600 28px monospace;
+		}
+	}
+	&__actions {
+		display: flex;
+		gap: 10px;
+		justify-content: flex-end;
+	}
+}

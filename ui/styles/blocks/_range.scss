@@ -1,0 +1,21 @@
+.b-range {
+	display: grid;
+	grid-template-columns: 1fr 52px;
+	align-items: center;
+	gap: 4px;
+	color: var(--text);
+	&__input {
+		grid-column: 1 / -1;
+		width: 100%;
+		margin: 0;
+		height: 18px;
+		accent-color: var(--mint);
+		cursor: pointer;
+	}
+	&__value {
+		color: var(--mint);
+		text-align: right;
+		font-weight: 600;
+		font-variant-numeric: tabular-nums;
+	}
+}

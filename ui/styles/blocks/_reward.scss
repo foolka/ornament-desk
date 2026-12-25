@@ -1,0 +1,38 @@
+.b-reward {
+	&__body {
+		display: grid;
+		grid-template-columns: 2fr 1fr;
+		gap: 50px;
+		margin-top: 26px;
+	}
+	&__head, &__actions {
+		display: flex;
+		align-items: center;
+		gap: 15px;
+	}
+	&__form {
+		display: grid;
+		gap: 16px;
+	}
+	&__fields {
+		display: grid;
+		grid-template-columns: repeat(2,minmax(0,1fr));
+		gap: 20px;
+		&--limits {
+			grid-template-columns: repeat(3,minmax(0,1fr));
+		}
+	}
+	&__aside {
+		text-align: center;
+		border-left: 1px solid var(--border);
+		padding-left: var(--gutter);
+		min-width: 0;
+	}
+	&__state {
+		color: var(--mint);
+		font-size: 13px;
+	}
+	&__actions {
+		margin-top: 10px;
+	}
+}

@@ -1,0 +1,22 @@
+.b-input {
+	width: 100%;
+	min-width: 0;
+	padding: 8px 10px;
+	border-radius: 5px;
+	border: 1px solid #465457;
+	background: var(--raised);
+	color: var(--text);
+	font: 14px/20px "Segoe UI",sans-serif;
+	&:focus {
+		outline: 1px solid var(--mint);
+	}
+	&--area {
+		resize: vertical;
+		min-height: 75px;
+	}
+	&--swatch {
+		padding: 2px;
+		height: 38px;
+		cursor: pointer;
+	}
+}

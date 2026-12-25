@@ -1,0 +1,52 @@
+.b-button {
+	background: var(--raised);
+	border: 1px solid #455458;
+	color: var(--text);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	height: 38px;
+	border-radius: 6px;
+	cursor: pointer;
+	padding: 0 14px;
+	white-space: nowrap;
+	font: 600 13px "Segoe UI",sans-serif;
+	-webkit-app-region: no-drag;
+	&:hover {
+		background: #314244;
+		border-color: var(--mint);
+	}
+	&:active, &:focus-visible {
+		outline: 2px solid var(--mint);
+		outline-offset: 2px;
+	}
+	&--primary {
+		background: var(--mint);
+		color: #0d2723;
+		border-color: transparent;
+		&:hover {
+			background: #a7eed7;
+		}
+	}
+	&--account {
+		height: 34px;
+		color: #e9d6ff;
+		background: #3d2d51;
+		border-color: #795a9f;
+		&:hover {
+			background: #564071;
+			border-color: #c9a6fa;
+		}
+	}
+	&--quiet {
+		margin-left: auto;
+		background: none;
+		border-color: transparent;
+		color: var(--rose);
+	}
+	&:disabled {
+		opacity: .45;
+		pointer-events: none;
+	}
+}

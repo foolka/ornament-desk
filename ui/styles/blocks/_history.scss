@@ -1,0 +1,41 @@
+.b-history {
+	padding-top: 18px;
+	&__head, &__item {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+	}
+	&__count {
+		color: var(--mint);
+		font-size: 13px;
+	}
+	&__list {
+		list-style: none;
+		padding: 0;
+		margin: 8px 0;
+		display: grid;
+		grid-template-columns: repeat(auto-fill,minmax(225px,1fr));
+		gap: 4px 20px;
+	}
+	&__item {
+		padding: 6px 0;
+		border-bottom: 1px solid var(--border);
+	}
+	&__face {
+		display: grid;
+		place-items: center;
+		width: 32px;
+		height: 32px;
+		border-radius: 50%;
+		background: #35504e center / cover;
+		flex: none;
+	}
+	&__name {
+		flex: 1;
+		overflow-wrap: anywhere;
+	}
+	&__empty {
+		color: var(--muted);
+		padding: 8px 0;
+	}
+}

@@ -1,0 +1,29 @@
+.b-modes {
+	display: inline-flex;
+	border-radius: 6px;
+	background: #101618;
+	border: 1px solid var(--border);
+	margin-left: auto;
+	padding: 3px;
+	&__item {
+		height: 30px;
+		border: none;
+		padding: 0 16px;
+		background: transparent;
+		border-radius: 4px;
+		font: 600 13px "Segoe UI",sans-serif;
+		cursor: pointer;
+		color: var(--muted);
+		&[aria-pressed="true"] {
+			color: var(--mint);
+			background: #24413d;
+		}
+		&:hover {
+			color: var(--text);
+		}
+		&:focus-visible, &:active {
+			outline: 2px solid var(--mint);
+			outline-offset: -2px;
+		}
+	}
+}

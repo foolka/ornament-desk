@@ -1,0 +1,52 @@
+.b-tabs {
+	display: flex;
+	align-items: center;
+	padding: 0 var(--gutter);
+	gap: 28px;
+	border-bottom: 1px solid var(--border);
+	&__tab {
+		display: flex;
+		align-items: center;
+		height: 100%;
+		gap: 8px;
+		padding: 0;
+		font: 600 14px "Segoe UI",sans-serif;
+		color: var(--muted);
+		background: none;
+		border: 0;
+		box-shadow: inset 0 -3px transparent;
+		cursor: pointer;
+		&[aria-pressed="true"] {
+			color: var(--mint);
+			box-shadow: inset 0 -3px var(--mint);
+		}
+		&:hover {
+			color: white;
+		}
+		&:focus-visible, &:active {
+			outline: 2px solid var(--mint);
+			outline-offset: -2px;
+		}
+	}
+	&__status {
+		margin-left: auto;
+		color: var(--muted);
+		font-size: 12px;
+		display: flex;
+		align-items: center;
+		gap: 7px;
+		&::before {
+			content: "";
+			background: var(--muted);
+			width: 7px;
+			height: 7px;
+			border-radius: 50%;
+		}
+		&.is-on {
+			color: var(--mint);
+			&::before {
+				background: currentColor;
+			}
+		}
+	}
+}

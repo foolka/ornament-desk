@@ -1,0 +1,12 @@
+.b-toast {
+	position: fixed;
+	bottom: 18px;
+	left: 50%;
+	transform: translateX(-50%);
+	background: #293e3c;
+	border: 1px solid #45746c;
+	color: var(--text);
+	border-radius: 6px;
+	padding: 12px 20px;
+	pointer-events: none;
+}

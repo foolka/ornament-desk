@@ -1,0 +1,41 @@
+{
+	"name": "ornament-desk",
+	"productName": "Ornament Desk",
+	"version": "0.1.0",
+	"private": true,
+	"author": "FermionaPlay",
+	"license": "GPL-2.0-or-later",
+	"main": "main.cjs",
+	"description": "Viewer ornaments for Twitch channel points and OBS",
+	"engines": {
+		"node": ">=24.14.0 <25"
+	},
+	"scripts": {
+		"start": "electron .",
+		"styles": "node tools/styles.cjs",
+		"test": "node --test tests/*.test.cjs",
+		"test:ui": "node tools/test-ui.cjs",
+		"build": "node tools/build.cjs",
+		"test:render": "node tools/test-render.cjs",
+		"installer": "node tools/installer.cjs",
+		"portable": "node tools/portable.cjs",
+		"assets": "node tools/icon.cjs"
+	},
+	"dependencies": {
+		"lucide": "0.468.0"
+	},
+	"devDependencies": {
+		"@electron/packager": "20.3.0",
+		"electron": "42.11.18",
+		"playwright": "1.58.2",
+		"sass-embedded-win32-x64": "1.106.1"
+	},
+	"overrides": {
+		"@electron/asar": {
+			"glob": "14.0.7",
+			"minimatch": "11.0.10"
+		},
+		"cross-spawn": "7.1.2",
+		"ws": "8.23.1"
+	}
+}

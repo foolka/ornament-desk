@@ -1,0 +1,35 @@
+.b-sample {
+	margin: 24px auto 32px;
+	max-width: 310px;
+	overflow-wrap: anywhere;
+	&__art {
+		width: 132px;
+		height: 140px;
+		margin: 0 auto 15px;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		gap: 16px;
+		color: white;
+		border-radius: 7px;
+		.lucide {
+			width: 56px;
+			height: 56px;
+			stroke-width: 1.5;
+			filter: drop-shadow(0 1px 3px #0006);
+		}
+	}
+	&__cost {
+		background: #0007;
+		padding: 3px 12px;
+		border-radius: 4px;
+	}
+	&__title {
+		font-size: 17px;
+	}
+	&__prompt {
+		color: var(--muted);
+		margin-top: 8px;
+	}
+}

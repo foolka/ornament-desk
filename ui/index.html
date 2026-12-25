@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="ru">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data: http://127.0.0.1:*; frame-src http://127.0.0.1:*; base-uri 'none'; form-action 'none'">
+	<title>Ornament Desk</title>
+	<link rel="stylesheet" href="./style.css">
+	<script defer src="../node_modules/lucide/dist/umd/lucide.min.js"></script>
+	<script defer src="./i18n.js"></script>
+	<script defer src="./app.js"></script>
+</head>
+<body class="l-app">
+	<header class="b-titlebar">
+		<img class="b-titlebar__logo" src="../assets/icon.png" alt="">
+		<strong class="b-titlebar__name">Ornament Desk</strong>
+		<span class="b-titlebar__version" id="version"></span>
+		<button class="b-button b-button--account" id="account">
+			<i data-lucide="twitch"></i>
+			<span id="account-name"></span>
+		</button>
+		<select class="b-titlebar__lang" id="lang" data-tip="language">
+			<option value="ru">RU</option>
+			<option value="uk">UA</option>
+			<option value="en">EN</option>
+		</select>
+		<div class="b-titlebar__tools" id="tools"></div>
+	</header>
+	<nav class="b-tabs" id="tabs">
+		<button class="b-tabs__tab" data-view="tree">
+			<i data-lucide="tree-pine"></i>
+			<span data-t="tree"></span>
+		</button>
+		<button class="b-tabs__tab" data-view="reward">
+			<i data-lucide="gift"></i>
+			<span data-t="reward"></span>
+		</button>
+		<button class="b-tabs__tab" data-view="obs">
+			<i data-lucide="monitor-play"></i>
+			<span data-t="obs"></span>
+		</button>
+		<span class="b-tabs__status" id="status"></span>
+	</nav>
+	<main class="l-body">
+		<section class="b-studio" data-page="tree">
+			<div class="b-studio__header">
+				<h1 class="b-heading" data-t="preview"></h1>
+				<div class="b-modes">
+					<button class="b-modes__item" id="example" data-t="example"></button>
+					<button class="b-modes__item" id="current" data-t="current"></button>
+				</div>
+				<button class="b-button b-button--primary" id="test">
+					<i data-lucide="play"></i>
+					<span data-t="test"></span>
+				</button>
+			</div>
+			<div class="b-studio__viewport">
+				<iframe class="b-studio__preview" id="preview" data-tip="preview" tabindex="-1"></iframe>
+			</div>
+			<div class="b-studio__details">
+				<span id="mode-name"></span>
+				<span>1920 × 240</span>
+			</div>
+			<div class="b-editor">
+				<div class="b-editor__side">
+					<h2 class="b-heading b-heading--small" data-t="decor"></h2>
+					<div id="media"></div>
+					<input class="b-editor__file" type="file" accept="image/png,image/jpeg,image/webp" id="file" hidden>
+				</div>
+				<div class="b-editor__side">
+					<h2 class="b-heading b-heading--small" data-t="ornaments"></h2>
+					<div class="b-editor__ranges" id="ranges"></div>
+					<label class="b-check">
+						<input class="b-check__input" type="checkbox" id="bow">
+						<span data-t="showBow"></span>
+					</label>
+				</div>
+			</div>
+			<div class="b-history">
+				<div class="b-history__head">
+					<h2 class="b-heading b-heading--small" data-t="viewers"></h2>
+					<strong class="b-history__count" id="count"></strong>
+					<button class="b-button b-button--quiet" id="clear">
+						<i data-lucide="trash-2"></i>
+						<span data-t="clear"></span>
+					</button>
+				</div>
+				<ul id="history" class="b-history__list"></ul>
+				<div class="b-history__empty" id="empty" data-t="empty"></div>
+			</div>
+		</section>
+		<section class="b-reward" data-page="reward" hidden>
+			<div class="b-reward__head">
+				<h1 class="b-heading" data-t="reward"></h1>
+				<span class="b-reward__state" id="binding"></span>
+			</div>
+			<form class="b-reward__body" id="form">
+				<div class="b-reward__form">
+					<label class="b-field">
+						<span data-t="title"></span>
+						<input class="b-input" name="title" required maxlength="45">
+					</label>
+					<label class="b-field">
+						<span data-t="prompt"></span>
+						<textarea class="b-input b-input--area" name="prompt" maxlength="200" rows="3"></textarea>
+					</label>
+					<div class="b-reward__fields">
+						<label class="b-field">
+							<span data-t="cost"></span>
+							<input class="b-input" name="cost" required type="number" min="1" max="1000000000">
+						</label>
+						<label class="b-field">
+							<span data-t="color"></span>
+							<input class="b-input b-input--swatch" name="color" type="color">
+						</label>
+					</div>
+					<div class="b-reward__fields b-reward__fields--limits" id="limits"></div>
+					<span class="b-note" data-t="limits"></span>
+					<div class="b-reward__fields">
+						<label class="b-check">
+							<input class="b-check__input" name="enabled" type="checkbox">
+							<span data-t="enabled"></span>
+						</label>
+						<label class="b-check" id="pause" hidden>
+							<input class="b-check__input" name="paused" type="checkbox">
+							<span data-t="pause"></span>
+						</label>
+					</div>
+					<div class="b-reward__actions">
+						<button class="b-button b-button--primary" type="submit" id="publish">
+							<i data-lucide="twitch"></i>
+							<span id="action"></span>
+						</button>
+						<button class="b-button" type="button" id="undo" data-t="undo"></button>
+					</div>
+				</div>
+				<div class="b-reward__aside">
+					<h2 class="b-heading b-heading--small" data-t="onChannel"></h2>
+					<div class="b-sample" id="sample">
+						<div class="b-sample__art" id="swatch">
+							<i data-lucide="gift"></i>
+							<strong class="b-sample__cost" id="price"></strong>
+						</div>
+						<strong class="b-sample__title" id="title"></strong>
+						<div class="b-sample__prompt" id="prompt"></div>
+					</div>
+					<div class="b-note" id="auth-state"></div>
+				</div>
+			</form>
+		</section>
+		<section class="b-source" data-page="obs" hidden>
+			<h1 class="b-heading" data-t="obs"></h1>
+			<div class="b-source__row">
+				<label class="b-field b-field--grow">
+					<span data-t="sourceLink"></span>
+					<input class="b-input" id="link" type="password" readonly>
+				</label>
+				<button class="b-tool" data-tip="reveal" id="reveal"><i data-lucide="eye"></i></button>
+				<button class="b-button b-button--primary" id="copy">
+					<i data-lucide="copy"></i>
+					<span data-t="copy"></span>
+				</button>
+			</div>
+			<div class="b-source__specs">
+				<div class="b-field">
+					<span data-t="width"></span>
+					<strong class="b-source__value">1920 px</strong>
+				</div>
+				<div class="b-field">
+					<span data-t="height"></span>
+					<strong class="b-source__value">240 px</strong>
+				</div>
+				<div class="b-field">
+					<span data-t="fps"></span>
+					<strong class="b-source__value">30 FPS</strong>
+				</div>
+			</div>
+			<div class="b-note" data-t="browser"></div>
+			<button class="b-button" id="obs-test">
+				<i data-lucide="play"></i>
+				<span data-t="test"></span>
+			</button>
+		</section>
+	</main>
+	<dialog class="b-dialog" id="dialog">
+		<h2 class="b-heading" id="question"></h2>
+		<div class="b-dialog__body" id="detail"></div>
+		<div class="b-dialog__actions">
+			<button class="b-button" id="cancel" data-t="back"></button>
+			<button class="b-button b-button--primary" id="accept"></button>
+		</div>
+	</dialog>
+	<div id="toast" class="b-toast" role="status" hidden></div>
+</body>
+</html>

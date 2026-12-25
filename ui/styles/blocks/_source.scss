@@ -1,0 +1,20 @@
+.b-source {
+	display: grid;
+	gap: 28px;
+	justify-items: start;
+	&__row, &__specs {
+		width: 100%;
+		display: flex;
+		gap: 14px;
+		align-items: flex-end;
+	}
+	&__specs {
+		gap: 60px;
+		border-block: 1px solid var(--border);
+		padding: 25px 0;
+	}
+	&__value {
+		font-size: 19px;
+		color: var(--text);
+	}
+}

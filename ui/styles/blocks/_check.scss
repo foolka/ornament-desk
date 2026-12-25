@@ -1,0 +1,35 @@
+.b-check {
+	display: inline-flex;
+	align-items: center;
+	gap: 9px;
+	cursor: pointer;
+	&__input {
+		margin: 0;
+		appearance: none;
+		background: #48565b;
+		border-radius: 20px;
+		padding: 3px;
+		width: 34px;
+		height: 20px;
+		cursor: pointer;
+		&::before {
+			content: "";
+			display: block;
+			width: 14px;
+			height: 14px;
+			border-radius: 50%;
+			background: white;
+		}
+		&:checked {
+			background: var(--mint);
+			&::before {
+				transform: translateX(14px);
+				background: var(--bg);
+			}
+		}
+		&:focus-visible {
+			outline: 2px solid var(--mint);
+			outline-offset: 2px;
+		}
+	}
+}

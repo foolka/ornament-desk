@@ -1,0 +1,61 @@
+@use "blocks/button";
+@use "blocks/check";
+@use "blocks/dialog";
+@use "blocks/editor";
+@use "blocks/field";
+@use "blocks/heading";
+@use "blocks/history";
+@use "blocks/input";
+@use "blocks/media";
+@use "blocks/modes";
+@use "blocks/note";
+@use "blocks/range";
+@use "blocks/reward";
+@use "blocks/sample";
+@use "blocks/source";
+@use "blocks/studio";
+@use "blocks/tabs";
+@use "blocks/titlebar";
+@use "blocks/toast";
+@use "blocks/tool";
+
+.l-app {
+	--bg: #171d20;
+	--raised: #222b2f;
+	--mint: #7cdbc4;
+	--text: #f2f6f7;
+	--muted: #aac0c4;
+	--border: #364246;
+	--rose: #ff9eaa;
+	--gutter: clamp(20px, 3%, 40px);
+	height: 100vh;
+	margin: 0;
+	display: grid;
+	grid-template-rows: 56px 52px minmax(0,1fr);
+	background: var(--bg);
+	color: var(--text);
+	font: 14px/1.45 "Segoe UI",sans-serif;
+	color-scheme: dark;
+	letter-spacing: 0;
+	user-select: none;
+	overflow: hidden;
+	scrollbar-color: #495b60 transparent;
+}
+.l-app *, .l-app *::before, .l-app *::after {
+	box-sizing: border-box;
+	scrollbar-width: thin;
+}
+.l-app [hidden] {
+	display: none !important;
+}
+.l-body {
+	overflow-y: auto;
+	padding: 24px var(--gutter) 36px;
+}
+.lucide {
+	width: 17px;
+	height: 17px;
+	display: block;
+	flex: none;
+	stroke-width: 1.8;
+}

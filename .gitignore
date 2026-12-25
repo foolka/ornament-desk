@@ -1,0 +1,10 @@
+node_modules/
+release/
+artifacts/
+*.node
+*.log
+.test-data*/
+.env*
+*.sqlite*
+*.bin
+AGENTS.md

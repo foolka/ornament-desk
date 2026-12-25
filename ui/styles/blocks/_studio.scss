@@ -1,0 +1,30 @@
+.b-studio {
+	&__header, &__details {
+		display: flex;
+		align-items: center;
+		gap: 16px;
+	}
+	&__viewport {
+		margin-top: 18px;
+		border-radius: 6px;
+		overflow: hidden;
+		outline: 1px solid var(--border);
+		background-color: #243033;
+		background-image: conic-gradient(#202a2d 25%,transparent 0 50%,#202a2d 0 75%,transparent 0);
+		background-size: 22px 22px;
+	}
+	&__preview {
+		color-scheme: normal;
+		display: block;
+		width: 100%;
+		aspect-ratio: 8;
+		border: none;
+		pointer-events: none;
+	}
+	&__details {
+		margin-top: 8px;
+		justify-content: space-between;
+		font-size: 12px;
+		color: var(--muted);
+	}
+}

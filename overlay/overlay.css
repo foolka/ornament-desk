@@ -1,0 +1,17 @@
+.l-obs,
+.l-obs__screen {
+	margin: 0;
+	overflow: hidden;
+	background: transparent;
+}
+
+.b-tree {
+	margin: 0 auto;
+	width: min(100vw, 800vh);
+}
+
+.b-tree__canvas {
+	display: block;
+	width: 100%;
+	height: auto;
+}

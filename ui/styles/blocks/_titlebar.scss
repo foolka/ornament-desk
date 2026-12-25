@@ -1,0 +1,33 @@
+.b-titlebar {
+	background: var(--raised);
+	display: flex;
+	align-items: center;
+	padding: 0 12px 0 20px;
+	gap: 10px;
+	-webkit-app-region: drag;
+	&__logo {
+		width: 32px;
+		height: 32px;
+	}
+	&__name {
+		font-size: 17px;
+	}
+	&__version {
+		color: var(--muted);
+		font-size: 11px;
+		margin-right: auto;
+	}
+	&__lang {
+		color: var(--text);
+		font: inherit;
+		background: var(--bg);
+		border: 1px solid var(--border);
+		-webkit-app-region: no-drag;
+		padding: 6px;
+		border-radius: 5px;
+		cursor: pointer;
+	}
+	&__tools {
+		display: flex;
+	}
+}

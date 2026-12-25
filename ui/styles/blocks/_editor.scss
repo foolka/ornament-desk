@@ -1,0 +1,20 @@
+.b-editor {
+	display: grid;
+	grid-template-columns: 1.15fr 1fr;
+	padding: 23px 0 26px;
+	margin-top: 23px;
+	border-top: 1px solid var(--border);
+	border-bottom: 1px solid var(--border);
+	&__side:first-child {
+		padding-right: var(--gutter);
+	}
+	&__side + &__side {
+		padding-left: var(--gutter);
+		border-left: 1px solid var(--border);
+	}
+	&__ranges {
+		display: grid;
+		gap: 14px;
+		margin: 16px 0;
+	}
+}
