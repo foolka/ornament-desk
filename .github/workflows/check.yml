@@ -16,3 +16,4 @@ jobs:
       - run: npm run styles
       - run: npm test
       - run: npm run test:render
+      - run: npm run test:render -- --software

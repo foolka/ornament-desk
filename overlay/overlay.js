@@ -135,7 +135,8 @@
 		ctx.rotate(.025 * swing);
 		const width = Math.max(1, 10 * scale);
 		ctx.drawImage(atlas, 1129, 218, 10, 104, 4 * scale - width / 2, 0, width, Math.max(0, y - 100 * scale));
-		ctx.drawImage(ball.sprite, -270 * scale, y - cap * scale, 540 * scale, 640 * scale);
+		// Exclude transparent atlas padding before the software rasterizer rounds the bounds.
+		ctx.drawImage(ball.sprite, 2.5, 0, 130.25, 160, -260 * scale, y - cap * scale, glass * scale, 640 * scale);
 		ctx.restore();
 	}
 

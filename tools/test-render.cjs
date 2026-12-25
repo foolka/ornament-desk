@@ -23,7 +23,8 @@ function launch() {
 			path.join(base, "Google/Chrome/Application/chrome.exe"),
 		]),
 	].find(file => fs.existsSync(file));
-	return chromium.launch({ executablePath });
+	const args = process.argv.includes("--software") ? ["--disable-gpu"] : [];
+	return chromium.launch({ executablePath, args });
 }
 
 // Route only the renderer and in-memory fixtures, never the real client.
