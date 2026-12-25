@@ -45,14 +45,33 @@ async function run() {
 	const preview=page.frames().find(frame=>frame.url().includes("editor"));
 	if (!preview) throw Error("No editor frame: "+errors.join(","));
 	await preview.waitForFunction(()=>!!window.renderTree);
-	await page.waitForTimeout(1750);
-	const initial=await preview.evaluate(alpha);
+	const deadline=Date.now()+10000;
+	let initial=0;
+	do {
+		await page.waitForTimeout(120);
+		initial=await preview.evaluate(alpha);
+	} while (initial<90000 && Date.now()<deadline);
+	await page.waitForTimeout(1400);
+	initial=await preview.evaluate(alpha);
 	assert(initial>35000 && initial<270000,"preview transparency");
 	assert(!(await state()).online);
 	assert.equal((await state()).history.length,0);
+	await app.evaluate(({clipboard})=>{ clipboard.writeText=text=>{globalThis.testCopy=text;}; });
 	for(const lang of ["ru","uk","en"]) {
 		await page.selectOption("#lang",lang);
 		await page.waitForFunction(value=>document.documentElement.lang===value,lang);
+		await tab("tree");
+		for (const [index,dimensions] of ["1920 × 39","152 × 106"].entries()) {
+			await page.locator(".b-media__prompt").nth(index).click();
+			const body=await page.innerText("#detail");
+			assert(body.includes(dimensions) && body.includes("PNG"));
+			await shot(lang+"-prompt-"+index);
+			await page.evaluate(()=>{document.getElementById("toast").hidden=true;});
+			await page.click("#accept");
+			await page.waitForFunction(()=>!document.getElementById("toast").hidden);
+			assert.equal(await app.evaluate(()=>globalThis.testCopy),body);
+		}
+		await page.locator("#toast").waitFor({state:"hidden"});
 		for(const key of ["tree","reward","obs"]) {
 			await tab(key);
 			await page.waitForTimeout(110);

@@ -38,6 +38,29 @@
 	&__size {
 		font-size: 12px;
 		color: var(--muted);
-		margin-top: 5px;
+		margin-top: 2px;
+	}
+	&__prompt {
+		display: inline-flex;
+		align-items: center;
+		gap: 5px;
+		margin-top: 3px;
+		padding: 2px 0;
+		border: 0;
+		background: none;
+		color: var(--mint);
+		font: 600 13px "Segoe UI",sans-serif;
+		cursor: pointer;
+		&:hover {
+			color: var(--text);
+			text-decoration: underline;
+		}
+		&:focus-visible, &:active {
+			outline: 2px solid var(--mint);
+			outline-offset: 2px;
+		}
+		&:active {
+			color: var(--muted);
+		}
 	}
 }

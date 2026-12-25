@@ -101,6 +101,10 @@ async function start() {
 	bind({
 		state:snapshot,online:server.online,window:panel.command,
 		copy:()=>clipboard.writeText(server.url),
+		copyPrompt:text=>{
+			if (typeof text!=="string" || !text || text.length>1500) throw Error("invalid");
+			clipboard.writeText(text);
+		},
 		login:()=>{ if (!twitch.view().login) void twitch.start(true); },
 		activate:()=>{ const s=twitch.view(); if (s.status==="auth") return shell.openExternal(s.url); },
 		logout:twitch.logout,

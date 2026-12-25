@@ -90,7 +90,18 @@ function artRow(key) {
 	title.dataset.t=key;
 	const size=node("div","b-media__size");
 	size.id=key+"-size";
-	text.append(title,size);
+	const prompt=node("button","b-media__prompt");
+	prompt.type="button";
+	const caption=node("span","");
+	caption.dataset.t="aiPrompt";
+	prompt.append(icon("Sparkles"),caption);
+	prompt.onclick=()=>{
+		const body=t(key+"Prompt");
+		ask(t("aiPrompt")+" · "+t(key),body,"copyPrompt",async()=>{
+			if (await run("copyPrompt",body)!==false) toast("copiedPrompt");
+		});
+	};
+	text.append(title,size,prompt);
 	const choose=node("button","b-button");
 	choose.append(icon("ImagePlus"));
 	const label=node("span","");

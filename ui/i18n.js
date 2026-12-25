@@ -10,6 +10,19 @@ const labels = {
 	decor:["Оформление","Оформлення","Decorations"],
 	branchUrl:["Ветка","Гілка","Branch"],
 	bowUrl:["Бант","Бант","Bow"],
+	aiPrompt:["Промпт для ИИ","Промпт для ШІ","AI prompt"],
+	copyPrompt:["Скопировать промпт","Скопіювати промпт","Copy prompt"],
+	copiedPrompt:["Промпт скопирован","Промпт скопійовано","Prompt copied"],
+	branchUrlPrompt:[
+		"Нарисуй верхнюю декоративную полосу для стрима: густая еловая ветка с инеем на кончиках, тёплыми золотистыми огоньками и редкими красными ягодами. Вид спереди, уютная рисованная фактура, чёткий силуэт. Зелень непрерывно заполняет верхний край от левого до правого угла, снизу хвоя свисает неровно. Центр без акцента: бант и шары добавятся отдельно. Без игрушек, лент, надписей и фона. PNG с настоящей прозрачностью, 1920 × 39 пикселей. Если формат слишком широкий, сделай бесшовный горизонтальный фрагмент 480 × 39 для повтора четыре раза.",
+		"Намалюй верхню декоративну смугу для стріму: густа ялинова гілка з інеєм на кінчиках, теплими золотистими вогниками й поодинокими червоними ягодами. Вигляд спереду, затишна мальована фактура, чіткий силует. Зелень суцільно заповнює верхній край від лівого до правого кута, знизу хвоя звисає нерівно. Центр без акценту: бант і кульки додаватимуться окремо. Без іграшок, стрічок, написів і тла. PNG зі справжньою прозорістю, 1920 × 39 пікселів. Якщо формат надто широкий, зроби безшовний горизонтальний фрагмент 480 × 39 для чотирьох повторів.",
+		"Illustrate a narrow top border for a livestream: dense fir branches with frosted tips, warm golden lights and a few red berries. Front view, cozy hand-painted texture and a crisp silhouette. Cover the entire top edge from left to right. Let the needles hang unevenly along the bottom. Keep the center uniform: the bow and ornaments will be added separately. No ornaments, ribbon, text or scenery. Transparent PNG with real alpha, 1920 × 39 pixels. If the format is too wide, make a seamless horizontal 480 × 39 tile to repeat four times."
+	],
+	bowUrlPrompt:[
+		"Нарисуй один праздничный бант из густого красного бархата с тонкой золотой окантовкой. Две объёмные петли, аккуратный узел с маленьким золотым колокольчиком, два коротких раздвоенных хвостика. Вид строго спереди, мягкие блики на складках, уютная рисованная фактура. Силуэт должен легко читаться на тёмной хвое даже в маленьком размере. Бант по центру, целиком в кадре, почти без полей. Без веток, шаров, текста, фона и внешней тени. PNG с настоящей прозрачностью, 152 × 106 пикселей или в том же соотношении сторон.",
+		"Намалюй один святковий бант із густого червоного оксамиту з тонкою золотистою облямівкою. Дві об’ємні петлі, охайний вузол із маленьким золотим дзвіночком і два короткі роздвоєні кінчики. Вигляд прямо спереду, м’які відблиски на складках, затишна мальована фактура. Силует має добре читатися на темній хвої навіть у малому розмірі. Бант по центру, повністю в кадрі, майже без полів. Без гілок, кульок, тексту, тла й зовнішньої тіні. PNG зі справжньою прозорістю, 152 × 106 пікселів або в тих самих пропорціях.",
+		"Illustrate a single festive bow of deep red velvet with fine gold piping. Two full loops, a neat knot with a tiny golden bell, two short forked tails. Straight front view, soft highlights on the folds, cozy hand-painted texture. Make the silhouette legible against dark fir needles even at a small size. Center the whole bow, uncropped, with minimal padding. No branches, ornaments, text, background or cast shadow. Transparent PNG with real alpha, 152 × 106 pixels or the same aspect ratio."
+	],
 	stock:["Стандарт","Стандарт","Default"],
 	custom:["Своё изображение","Власне зображення","Custom image"],
 	choose:["Заменить","Замінити","Replace"],
