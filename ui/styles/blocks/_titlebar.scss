@@ -17,15 +17,39 @@
 		font-size: 11px;
 		margin-right: auto;
 	}
+	&__language {
+		position: relative;
+		flex: none;
+		-webkit-app-region: no-drag;
+	}
+	&__arrow {
+		position: absolute;
+		right: 12px;
+		top: 50%;
+		transform: translateY(-50%);
+		color: var(--muted);
+		pointer-events: none;
+	}
 	&__lang {
+		appearance: none;
+		display: block;
+		width: 74px;
+		height: 34px;
 		color: var(--text);
 		font: inherit;
 		background: var(--bg);
 		border: 1px solid var(--border);
 		-webkit-app-region: no-drag;
-		padding: 6px;
+		padding: 0 34px 0 12px;
 		border-radius: 5px;
 		cursor: pointer;
+		&:hover {
+			border-color: var(--mint);
+		}
+		&:active, &:focus-visible {
+			outline: 2px solid var(--mint);
+			outline-offset: 2px;
+		}
 	}
 	&__tools {
 		display: flex;

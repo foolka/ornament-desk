@@ -19,11 +19,14 @@
 			<i data-lucide="twitch"></i>
 			<span id="account-name"></span>
 		</button>
-		<select class="b-titlebar__lang" id="lang" data-tip="language">
-			<option value="ru">RU</option>
-			<option value="uk">UA</option>
-			<option value="en">EN</option>
-		</select>
+		<div class="b-titlebar__language">
+			<select class="b-titlebar__lang" id="lang" data-tip="language">
+				<option value="ru">RU</option>
+				<option value="uk">UA</option>
+				<option value="en">EN</option>
+			</select>
+			<i class="b-titlebar__arrow" data-lucide="chevron-down" aria-hidden="true"></i>
+		</div>
 		<div class="b-titlebar__tools" id="tools"></div>
 	</header>
 	<nav class="b-tabs" id="tabs">

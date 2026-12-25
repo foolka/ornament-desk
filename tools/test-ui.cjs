@@ -56,6 +56,14 @@ async function run() {
 	assert(initial>35000 && initial<270000,"preview transparency");
 	assert(!(await state()).online);
 	assert.equal((await state()).history.length,0);
+	const checkLanguage=()=>page.evaluate(()=>{
+		const el=document.getElementById("lang");
+		const box=el.getBoundingClientRect();
+		const icon=document.querySelector(".b-titlebar__arrow").getBoundingClientRect();
+		return box.right-icon.right===12 && icon.width>0 &&
+			document.elementFromPoint(icon.left+icon.width/2,icon.top+icon.height/2)===el;
+	});
+	assert(await checkLanguage());
 	await app.evaluate(({clipboard})=>{ clipboard.writeText=text=>{globalThis.testCopy=text;}; });
 	for(const lang of ["ru","uk","en"]) {
 		await page.selectOption("#lang",lang);
@@ -137,6 +145,7 @@ async function run() {
 	for (const key of ["tree","reward","obs"]) {
 		await tab(key);
 		await shot("small-"+key);
+		assert(await checkLanguage());
 		assert(await page.evaluate(()=>document.querySelector(".l-body").scrollWidth<=document.querySelector(".l-body").clientWidth+1));
 	}
 	await app.close();
