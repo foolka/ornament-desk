@@ -69,7 +69,7 @@ async function run() {
 		await page.selectOption("#lang",lang);
 		await page.waitForFunction(value=>document.documentElement.lang===value,lang);
 		await tab("tree");
-		for (const [index,dimensions] of ["1920 × 39","152 × 106"].entries()) {
+		for (const [index,dimensions] of ["1920 × 240","152 × 106"].entries()) {
 			await page.locator(".b-media__prompt").nth(index).click();
 			const body=await page.innerText("#detail");
 			assert(body.includes(dimensions) && body.includes("PNG"));
@@ -125,10 +125,18 @@ async function run() {
 	await page.locator(".b-media").first().locator(".b-button").click();
 	await (await branchChooser).setFiles(path.join(root,"assets/icon.png"));
 	await page.waitForFunction(async()=>(await desk.run("state")).tree.settings.branchUrl.length>0);
+	await page.waitForFunction(()=>document.getElementById("branchHeight").value==="96");
+	await page.focus("#branchHeight");
+	await page.keyboard.press("End");
+	await page.waitForFunction(async()=>(await desk.run("state")).tree.settings.branchHeight===120);
 	await page.waitForTimeout(1400);
 	assert((await obs.evaluate(alpha))>60000);
 	await page.click("#branchUrl-reset");
 	await page.waitForFunction(async()=>!(await desk.run("state")).tree.settings.branchUrl);
+	await page.waitForFunction(()=>document.getElementById("branchHeight").value==="39");
+	await page.focus("#branchHeight");
+	await page.keyboard.press("ArrowRight");
+	await page.waitForFunction(async()=>(await desk.run("state")).tree.settings.branchHeight===40);
 	await page.click("#bow");
 	const chooser=page.waitForEvent("filechooser");
 	await page.locator(".b-media").last().locator(".b-button").click();
@@ -157,6 +165,7 @@ async function run() {
 	const restored=await second.evaluate(()=>desk.run("state"));
 	assert.equal(restored.tree.settings.size,200);
 	assert.equal(restored.tree.settings.drop,70);
+	assert.equal(restored.tree.settings.branchHeight,40);
 	assert.equal(restored.demo,false);
 	assert.deepEqual(errors,[]);
 	console.log("Languages, preview, imports, real overlay, isolated test and persistence OK");

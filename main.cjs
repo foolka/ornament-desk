@@ -30,7 +30,7 @@ function tree() {
 		if (at>=0) rows.splice(at,1);
 		rows.push(demo);
 	}
-	return {settings:board.get("settings",defaults),rows};
+	return {settings:{...defaults,...board.get("settings",defaults)},rows};
 }
 
 // One snapshot per change. Preview reads and OBS pings never rewrite the board.
@@ -60,17 +60,21 @@ function art({kind,png}) {
 	const current = board.get("settings",defaults);
 	const previous = current[kind];
 	let url = "";
+	let height = defaults.branchHeight;
 	if (png!==null) {
 		if (typeof png!=="string" || png.length>16000000 || !png.startsWith("data:image/png;base64,")) throw Error("image");
 		const bytes = Buffer.from(png.slice(22),"base64");
 		if (bytes.length<24 || bytes.readUInt32BE(0)!==0x89504e47 || bytes.readUInt32BE(16)>4096 || bytes.readUInt32BE(20)>2048) throw Error("image");
 		const image = nativeImage.createFromBuffer(bytes);
 		if (image.isEmpty()) throw Error("image");
+		// Keep native tile size and reserve room for portraits under taller artwork.
+		const dimensions = image.getSize();
+		height = Math.max(20,Math.min(96,Math.round(dimensions.height * Math.min(1,1920/dimensions.width))));
 		url = "./media/"+randomBytes(16).toString("hex")+".png";
 		fs.mkdirSync(path.join(profile,"media"),{recursive:true});
 		fs.writeFileSync(path.join(profile,url),image.toPNG(),{flag:"wx"});
 	}
-	board.set("settings",{...current,[kind]:url});
+	board.set("settings",{...current,[kind]:url,...(kind==="branchUrl"?{branchHeight:height}:{})});
 	if (/^\.\/media\/[0-9a-f]{32}\.png$/.test(previous)) {
 		try { fs.rmSync(path.join(profile,previous),{force:true}); } catch { /* A reader may still have the previous file open. */ }
 	}

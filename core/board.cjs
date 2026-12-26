@@ -3,7 +3,7 @@ const {DatabaseSync} = require("node:sqlite");
 const {randomInt, randomBytes} = require("node:crypto");
 const limit = 20;
 const colors = [0,33,61,108,159,191,225,266,310];
-const defaults = {size:100,drop:100,bow:true,branchUrl:"",bowUrl:""};
+const defaults = {size:100,drop:100,bow:true,branchHeight:39,branchUrl:"",bowUrl:""};
 
 // The editor cannot provide arbitrary paths or external URLs.
 function settings(input, current = defaults) {
@@ -14,6 +14,10 @@ function settings(input, current = defaults) {
 		out[key] = value;
 	}
 	if (typeof input.bow !== "boolean") throw Error("invalid");
+	if (input.branchHeight!==undefined) {
+		if (!Number.isInteger(input.branchHeight) || input.branchHeight<20 || input.branchHeight>120) throw Error("invalid");
+		out.branchHeight=input.branchHeight;
+	}
 	out.bow = input.bow;
 	return out;
 }

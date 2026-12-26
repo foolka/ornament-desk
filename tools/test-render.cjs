@@ -68,6 +68,7 @@ async function samples() {
 	}
 	return {
 		branch: crop(32, 74, 1472, 118, 1920, 39),
+		tile: crop(32, 74, 1472, 118, 480, 39),
 		bow: crop(340, 708, 110, 106),
 		avatar: crop(80, 70, 70, 70),
 	};
@@ -237,6 +238,50 @@ async function checkImages(page, media) {
 	assert.ok(difference < 3, "Default frame differs by " + difference);
 }
 
+// Compare actual pixels for a quarter-width tile and transparent padding on all sides.
+async function checkBranch(page) {
+	const { tile } = await page.evaluate(samples);
+	const padded = await page.evaluate(async src => {
+		const image = new Image();
+		image.src = src;
+		await image.decode();
+		const canvas = document.createElement("canvas");
+		canvas.width = 1920;
+		canvas.height = 240;
+		canvas.getContext("2d").drawImage(image, 110, 28);
+		return canvas.toDataURL();
+	}, tile);
+	for (const branchUrl of [tile,padded]) {
+		await render(page, { branchUrl, bow:false }, []);
+		await page.waitForFunction(async src => {
+			const image = new Image();
+			image.src = src;
+			await image.decode();
+			const ref = document.createElement("canvas");
+			ref.width=480;
+			ref.height=39;
+			const g=ref.getContext("2d");
+			g.drawImage(image,0,0);
+			const pixels=g.getImageData(0,0,480,39).data;
+			const data=document.querySelector("canvas").getContext("2d").getImageData(0,0,1920,40).data;
+			for (let x=0;x<1920;x++) {
+				const dx=x%960 < 480 ? x%960 : 959-x%960;
+				if (data[(39*1920+x)*4+3]) return false;
+				for(let y=0;y<39;y+=4) {
+					const a=4*(y*480+dx), b=4*(y*1920+x);
+					if (Math.abs(pixels[a+3]-data[b+3])>4) return false;
+					if (pixels[a+3]>240 && Math.abs(pixels[a+1]-data[b+1])>8) return false;
+				}
+			}
+			return true;
+		},tile,{timeout:4000});
+		await render(page,{branchUrl,branchHeight:120,size:200,drop:175,bow:false},largest);
+		const result=await page.evaluate(inspect);
+		assert(result.last>200 && result.last<239);
+		await render(page,{},[]);
+	}
+}
+
 // Exercise the real frame loop with a deterministic clock.
 async function checkMotion(page) {
 	await render(page, { bow: false }, []);
@@ -279,6 +324,7 @@ async function main() {
 		await checkLayout(page);
 		await page.screenshot({ path: path.join(output, "default.png"), omitBackground: true });
 		await checkImages(page, media);
+		await checkBranch(page);
 		for (const size of [50, 100, 200]) {
 			let previous;
 			for (const drop of [70, 100, 175]) {

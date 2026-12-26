@@ -76,7 +76,12 @@ test("Branch settings enforce size and drop bounds without accepting image paths
 		const input = { ...values, branchUrl: "other", bowUrl: "other" };
 		assert.deepEqual(settings(input, current), { ...current, ...values });
 	}
-	for (const invalid of [{ size: 49 }, { size: 201 }, { drop: 69 }, { drop: 176 }, { drop: 100.5 }, { bow: 1 }])
+	const previous = { ...current, branchHeight: 79 };
+	assert.equal(settings({ size:100, drop:100, bow:true }, previous).branchHeight, 79);
+	for (const branchHeight of [20, 120])
+		assert.equal(settings({ ...defaults, branchHeight }, current).branchHeight, branchHeight);
+	for (const invalid of [{ branchHeight:19 }, { branchHeight:121 }, { branchHeight:40.5 }, { branchHeight:"70" },
+		{ size: 49 }, { size: 201 }, { drop: 69 }, { drop: 176 }, { drop: 100.5 }, { bow: 1 }])
 		assert.throws(() => settings({ ...defaults, ...invalid }), /invalid/);
 });
 

@@ -144,7 +144,7 @@ function slider(key,min,max) {
 }
 // Preview every input but persist only the final values of a drag.
 function changeStyle() {
-	styleDraft={size:+$("size").value,drop:+$("drop").value,bow:$("bow").checked};
+	styleDraft={size:+$("size").value,drop:+$("drop").value,branchHeight:+$("branchHeight").value,bow:$("bow").checked};
 	draw();
 	clearTimeout(styleTimer);
 	styleTimer=setTimeout(flush,180);
@@ -165,9 +165,9 @@ function draw() {
 	$("example").setAttribute("aria-pressed",String(previewMode));
 	$("current").setAttribute("aria-pressed",String(!previewMode));
 	$("mode-name").textContent=t(previewMode?"sample":data.demo?"testing":"active");
-	for (const key of ["size","drop"]) {
+	for (const key of ["branchHeight","size","drop"]) {
 		$(key).value=settings[key];
-		$(key+"-value").textContent=settings[key]+"%";
+		$(key+"-value").textContent=settings[key]+(key==="branchHeight"?" px":"%");
 	}
 	$("bow").checked=settings.bow;
 	for (const key of ["branchUrl","bowUrl"]) {
@@ -175,7 +175,8 @@ function draw() {
 		$(key).style.backgroundImage=custom?"url("+new URL(custom,data.url).href+")":"";
 		$(key).classList.toggle("is-custom",!!custom);
 		$(key+"-reset").disabled=!custom;
-		$(key+"-size").textContent=t(custom?"custom":"stock")+" · "+(key==="branchUrl"?"1920 × 39":"152 × 106");
+		const dimensions=key==="branchUrl"?"1920 × "+settings.branchHeight:"152 × 106";
+		$(key+"-size").textContent=t(custom?"custom":"stock")+" · "+dimensions;
 	}
 }
 // Only the real board has remove controls.
@@ -302,6 +303,7 @@ async function init() {
 		void importImage($("file").files[0],imageKind);
 		$("file").value="";
 	};
+	slider("branchHeight",20,120);
 	slider("size",50,200);
 	slider("drop",70,175);
 	$("bow").onchange=()=>{ changeStyle(); flush(); };
